@@ -11,7 +11,7 @@ Fresh clone: `git config core.hooksPath tools/hooks`.
 - Dialogue: `python -X utf8 tools/debug/msgtour.py --jobs 8` -> work/qa/msgs (every page shot, overflow flags, JP scan); `msgid.py <id>` maps a page name back to its script entry.
 - Saves:    user's card `E:\DuckStation\memcards\dc_en_1.mcd` (copy to work/, pass `--memcard`); routes `tools/routes/load_save.txt` (to field), `load_status.txt` (ally status). emu.py runs muted at 8x speed (~20 s per 10k frames).
 - Release:  `python -X utf8 tools/release.py <ver>` -> release/*.zip (xdelta3 vs the .bin + README; needs the QA gate: qa_gate.py init/todo/check work/qa/manifest.tsv, verdicts in work/qa/verdicts). Never publish without the user.
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original disc: `rom/` (Redump 62163; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Unpacked: `work/orig/tree`. Disc tools: `tools/mkpsxiso-2.30-win64`, armips: `tools/armips`.
